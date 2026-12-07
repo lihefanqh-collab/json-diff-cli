@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Ignore selected JSON Pointer subtrees in reported changes.
+- Reject duplicate object keys instead of silently overwriting values.
+- Add version output and regression tests.
+
 ## 0.1.0
 
 - Initial CLI implementation.
