@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lihefanqh-collab-json-diff-cli"
+version = "0.1.0"
+description = "Compare nested JSON documents with readable, escaped JSON Pointer paths."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+dependencies = []
+authors = [{name = "lihefanqh-collab"}]
+
+[project.urls]
+Homepage = "https://github.com/lihefanqh-collab/json-diff-cli"
+Issues = "https://github.com/lihefanqh-collab/json-diff-cli/issues"
+
+[project.scripts]
+json-diff-cli = "json_diff:main"
+
+[tool.setuptools]
+py-modules = ["json_diff"]
