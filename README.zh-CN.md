@@ -48,3 +48,7 @@ python -m unittest discover -v
 ## 许可证
 
 [MIT](LICENSE)。
+
+## 0.2.0 新功能
+
+`--ignore-path /meta/timestamp` 忽略指定 JSON Pointer 及其后代差异（祖先节点本身变化仍会显示）；可重复指定。重复 JSON 键会报错，避免静默丢失数据。`--version` 显示版本号。
