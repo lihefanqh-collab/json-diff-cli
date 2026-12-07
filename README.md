@@ -1,22 +1,52 @@
 # JSON Diff CLI
 
-Compare nested JSON files without being distracted by object-key order. Reports added, removed and replaced values using escaped JSON Pointer paths.
+[简体中文](README.zh-CN.md) · [MIT License](LICENSE) · [Changelog](CHANGELOG.md)
 
-## Quick start
+Compare nested JSON documents with readable, escaped JSON Pointer paths.
 
-Requires Python 3.9+; no third-party dependencies. Clone or download this repository, then run:
+![Illustrative terminal output](docs/demo.svg)
+
+## Install
+
+Python 3.9+ is required. No third-party runtime dependencies.
 
 ```sh
-python json_diff.py old.json new.json
-python json_diff.py old.json new.json --json
+git clone https://github.com/lihefanqh-collab/json-diff-cli.git
+cd json-diff-cli
+python -m pip install .
 ```
 
-## Tests
+The package can also be installed in a virtual environment with:
+
+```sh
+python -m pip install "git+https://github.com/lihefanqh-collab/json-diff-cli.git"
+```
+
+This project is not currently published to PyPI.
+
+## Usage
+
+```sh
+json-diff-cli old.json new.json
+json-diff-cli old.json new.json --json
+```
+
+Without installation, run `python json_diff.py --help`.
+
+## Development and testing
 
 ```sh
 python -m unittest discover -v
 ```
 
-## Notes
+Arrays are compared by position. Integers and floats are distinct types. Output is a descriptive diff, not executable JSON Patch. Exit codes: 0 equal, 1 different, 2 invalid input.
 
-Arrays are compared by position, not by edit distance. Integer and float values are treated as different types. Output is a descriptive diff, not an executable JSON Patch. Exit status: 0 equal, 1 different, 2 invalid input.
+## Contributing
+
+Bug reports and focused pull requests are welcome. Please include a reproducible example and a test when possible.
+
+If this tool saves you time, consider starring the repository.
+
+## License
+
+[MIT](LICENSE).
