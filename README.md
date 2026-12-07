@@ -1,5 +1,7 @@
 # JSON Diff CLI
 
+[![CI](https://github.com/lihefanqh-collab/json-diff-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/lihefanqh-collab/json-diff-cli/actions/workflows/ci.yml)
+
 [简体中文](README.zh-CN.md) · [MIT License](LICENSE) · [Changelog](CHANGELOG.md)
 
 Compare nested JSON documents with readable, escaped JSON Pointer paths.
@@ -32,6 +34,14 @@ json-diff-cli old.json new.json --json
 ```
 
 Without installation, run `python json_diff.py --help`.
+
+### Ignore volatile fields
+
+```sh
+json-diff-cli old.json new.json --ignore-path /meta/timestamp --ignore-path /requestId
+```
+
+Ignored paths and their descendant changes are excluded; a changed ancestor is still reported. Use escaped JSON Pointer syntax (`~1` for `/`, `~0` for `~`). Duplicate JSON keys now cause an input error instead of silently losing data.
 
 ## Development and testing
 
